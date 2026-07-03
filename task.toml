@@ -1,0 +1,26 @@
+name = "log-report"
+
+description = "Parse an Apache access log and generate a JSON report."
+
+artifacts = ["/app/report.json"]
+
+instruction = "instruction.md"
+
+[environment]
+dockerfile = "environment/Dockerfile"
+build_timeout_sec = 600
+
+[solution]
+entrypoint = "solution/solve.sh"
+
+[verifier]
+entrypoint = "tests/test.sh"
+timeout_sec = 120
+reward_path = "/logs/verifier/reward.txt"
+
+[resources]
+cpus = 1
+memory_mb = 2048
+disk_mb = 10240
+
+allow_internet = false
